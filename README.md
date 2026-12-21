@@ -74,7 +74,7 @@ expense-tracker/
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/vaishnavichinchwade2727/Expense-tracker.git
 cd expense-tracker
 ```
 
@@ -124,13 +124,7 @@ Frontend will run on `http://localhost:5173`.
 
 ## Screenshots
 
-<!-- Add screenshots here after running the app.
-Example:
-![Home page](screenshots/home.png)
-![Add expense](screenshots/add-expense.png)
--->
-
-Screenshots will be added here.
+![Simple Expense Tracker home page](screenshot.jpg)
 
 ## What I Learned
 
@@ -142,16 +136,31 @@ Screenshots will be added here.
 
 ## Code0 Usage
 
-<!-- Fill this section after using Code0 on this project.
-For each example write:
-1. Question I asked
-2. Short summary of the answer
-3. What I verified myself in my code
--->
+I used Code0 (CodeZero) in VS Code on this project. These are the questions I asked:
 
-I used Code0 on this project to understand the project structure, trace the add-expense flow, check where validation is done, and plan future changes. I verified each answer in my own code before trusting it.
+### 1. Project structure
 
-Detailed examples will be added here.
+Question: "Explain the structure of my expense-tracker app. What are the main frontend and backend files, and how do they talk to each other?"
+
+Code0 explained that the frontend files are in `frontend/src` (`App.jsx`, `api.js` and the components) and the backend files are in `backend` (`server.js`, routes, controller and model). The frontend calls the backend API, and the backend saves data in MongoDB.
+
+I verified this by checking my folders and files in VS Code.
+
+### 2. Validation
+
+Question: "Where does validation happen in my app? What stops an empty title or a zero amount from being saved? Name the exact files."
+
+Code0 said validation happens in three places: the form in the frontend, the controller in the backend, and the Mongoose model. So an empty title or zero amount is stopped before saving.
+
+I verified this in `backend/models/Expense.js`, where title is required and amount must be more than 0.
+
+### 3. Adding a new category
+
+Question: "If I want to add a new category called Health, which files would I need to change? What could break if I change only one place?"
+
+Code0 said I would need to change the category list in the model, the form and the filter. If I change only one place, the new category may show on screen but fail to save, or save but not show in the filter.
+
+I verified the category list myself in `backend/models/Expense.js`: Food, Travel, Shopping, Bills and Other.
 
 ## Author
 
