@@ -1,0 +1,4 @@
+# Files Git should never push to GitHub
+node_modules
+.env
+dist
